@@ -1058,6 +1058,8 @@ nav {
 }
 
 .interior-page { padding-top: 80px; }
+.reveal-word { display: inline-block; max-width: 100%; }
+.reveal-letter { display: inline-block; }
 .brand-text strong { letter-spacing: -.025em; }
 .nav-links a[aria-current="page"]::after { width: 100%; }
 .menu-toggle { display: none; }

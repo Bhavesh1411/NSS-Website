@@ -37,21 +37,103 @@
     initHero(hero);
   }
 
-  // The unanimated state is fully readable, including during a fast scroll.
-  if ('IntersectionObserver' in window && !motion.matches) {
-    const entrances = new IntersectionObserver(entries => {
+  // Start the first visible reveals when the intro or navigation curtain clears.
+  const curtain = document.querySelector('#nss-intro, #nss-preloader');
+  if (curtain) {
+    const removal = new MutationObserver(() => {
+      if (curtain.isConnected) return;
+      removal.disconnect();
+      initReveals();
+    });
+    removal.observe(document.body, { childList: true });
+  } else {
+    initReveals();
+  }
+
+  function initReveals() {
+    if (motion.matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+    const pending = new Map();
+    const active = new Set();
+    const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
-        entrances.unobserve(target);
-        if (motion.matches || !target.animate) continue;
-        const card = target.matches('.objective-card, .event-card, .testimonial-card');
-        target.animate([
-          { opacity: 0.86, transform: 'translateY(10px)' },
-          { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: card ? 260 : 340, easing: 'cubic-bezier(.2,.7,.25,1)' });
+        observer.unobserve(target);
+        const play = pending.get(target);
+        pending.delete(target);
+        if (!motion.matches) play();
       }
-    }, { rootMargin: '0px 0px 120px' });
-    document.querySelectorAll('.who-we-are-title, .objectives-title, .events-title, .objective-card, #events .event-card, .testimonial-card, .magazine-card').forEach(el => entrances.observe(el));
+    }, { rootMargin: '0px 0px -6% 0px' });
+
+    motion.addEventListener('change', () => {
+      if (motion.matches) active.forEach(animation => animation.cancel());
+    });
+
+    function animate(element, from, duration, delay = 0) {
+      const animation = element.animate([from, {}], {
+        duration, delay, fill: 'backwards', easing: 'cubic-bezier(.22,.61,.36,1)'
+      });
+      active.add(animation);
+      const forget = () => active.delete(animation);
+      animation.finished.then(forget, forget);
+      return animation;
+    }
+
+    function watch(selector, play) {
+      document.querySelectorAll(selector).forEach((element, index) => {
+        pending.set(element, () => play(element, index));
+        observer.observe(element);
+      });
+    }
+
+    function letters(heading) {
+      const original = [...heading.childNodes];
+      const text = heading.textContent.trim();
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden', 'true');
+      const glyphs = [];
+      for (const part of text.split(/(\s+)/)) {
+        if (/^\s+$/.test(part)) {
+          visual.append(part);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.className = 'reveal-word';
+        for (const character of part) {
+          const glyph = document.createElement('span');
+          glyph.className = 'reveal-letter';
+          glyph.textContent = character;
+          word.append(glyph);
+          glyphs.push(glyph);
+        }
+        visual.append(word);
+      }
+      if (!glyphs.length) return;
+      const label = heading.getAttribute('aria-label');
+      heading.setAttribute('aria-label', label ?? text);
+      heading.replaceChildren(visual);
+
+      const stagger = Math.min(13, 215 / Math.max(1, glyphs.length - 1));
+      const animations = glyphs.map((glyph, index) =>
+        animate(glyph, { opacity: .34, translate: '0 14px' }, 225, index * stagger));
+      const restore = () => {
+        heading.replaceChildren(...original);
+        if (label === null) heading.removeAttribute('aria-label');
+      };
+      animations.at(-1).finished.then(restore, restore);
+    }
+
+    watch('.who-we-are-title, .objectives-title, .events-title, .team-title, .magazine-title', letters);
+    watch('.who-we-are-text, .objectives-text, .magazine-subtitle', (element, index) =>
+      animate(element, { opacity: .57, translate: '0 18px' }, 250, 25 + index % 3 * 22));
+    watch('.objective-card, #events .event-card, .magazine-card, .team-card:not([data-copy]), .testimonial-card',
+      (element, index) => animate(element, { opacity: .66, translate: '0 19px', scale: .98 }, 275, index % 4 * 32));
+    watch('.logo-wrapper', element => animate(element, { opacity: .65, scale: .85 }, 300));
+    watch('.section-header .divider', element => animate(element, { scale: '.04 1' }, 280, 44));
+    watch('.footer-main-grid', element => animate(element, { opacity: .74, translate: '0 18px' }, 270));
+    watch('.hero-title', element => animate(element, { opacity: .65, scale: .94 }, 300));
+    watch('.hero-quote', element => animate(element, { opacity: .62, translate: '0 10px' }, 240, 54));
+    watch('.testimonials-title', element => animate(element, { opacity: .60, translate: '0 -12px' }, 275));
+    watch('.testimonials-subtitle', element => animate(element, { opacity: .65, translate: '0 10px' }, 230, 48));
   }
 
   function initHero(section) {

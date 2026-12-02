@@ -202,6 +202,20 @@
   transform: translateY(0) scale(1);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .modal-overlay[open] :where(.modal-avatar, #modal-name, #modal-role-year, .modal-divider, .modal-body) {
+    animation: testimonial-detail-in 225ms ease-out both;
+  }
+  .modal-overlay[open] #modal-name { animation-delay: 24ms; }
+  .modal-overlay[open] #modal-role-year { animation-delay: 48ms; }
+  .modal-overlay[open] .modal-divider { animation-delay: 72ms; }
+  .modal-overlay[open] .modal-body { animation-delay: 96ms; }
+}
+
+@keyframes testimonial-detail-in {
+  from { opacity: .68; translate: 0 8px; }
+}
+
 /* Close button - Fixed at the top-right of the modal */
 .close-modal {
   position: absolute;
