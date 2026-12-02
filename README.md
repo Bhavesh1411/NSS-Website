@@ -6,7 +6,7 @@ A premium, cinematic web platform for the **National Service Scheme (NSS)** unit
 
 ## 🌟 Key Features
 
-- **Cinematic Experience**: Smooth transitions and entry animations using GSAP and ScrollTrigger.
+- **Cinematic Experience**: Subtle, viewport-triggered entrances with reduced-motion support.
 - **Interactive 3D Magazine**: A custom-built, interactive CSS/JS magazine viewer showcasing past activities.
 - **Dynamic Event Timeline**: Visual journey through NSS TSEC's flagship events.
 - **Responsive Design**: Fully optimized for all screen sizes.
@@ -50,8 +50,7 @@ Real stories and voices from the NSS TSEC community.
 
 - **HTML5 & CSS3**: Semantic structure and custom styling.
 - **JavaScript (Vanilla)**: Core logic and interactivity.
-- **GSAP (GreenSock Animation Platform)**: Cinematic scroll-triggered animations.
-- **ScrollTrigger**: Advanced scroll-based interactions.
+- **Native browser animations**: IntersectionObserver and the Web Animations API.
 - **Lottie**: Lightweight vector animations.
 - **Google Fonts**: Inter & Montserrat for premium typography.
 

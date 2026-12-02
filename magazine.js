@@ -1,7 +1,6 @@
 /* ═══════════════════════════════════════════════════
    NSS TSEC — Realistic 3D Book Magazine Logic
-   FIXED: Perfect centering, smooth 0.7s flips,
-          clean closed → open → back cover states
+   Cover, two-page spread and back-cover states
    ═══════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -10,24 +9,24 @@
   const pagesData = [
     {
       front: {
-        img: 'assets/photos/hero_1.jpg',
+        img: 'assets/web/hero_1-card.webp',
         title: 'Beach Cleaning Drive',
         desc: 'Our volunteers gathered at Juhu Beach for a massive cleaning drive, collecting over 200 kg of waste. The event brought together 80+ enthusiastic members who worked tirelessly under the morning sun.'
       },
       back: {
-        img: 'assets/photos/hero_2.jpg',
+        img: 'assets/web/hero_2-card.webp',
         title: 'Independence Day Rally',
         desc: 'A grand rally through the streets of Bandra on 15th August filled the neighbourhood with patriotic fervour. Volunteers carried the national flag and sang anthems.'
       }
     },
     {
       front: {
-        img: 'assets/photos/hero_3.png',
+        img: 'assets/web/hero_3-card.webp',
         title: 'NSS Day Celebrations',
         desc: 'Celebrating NSS Day with cultural programmes, tree plantation, and a pledge ceremony. Faculty advisors addressed the gathering, inspiring volunteers.'
       },
       back: {
-        img: 'assets/photos/hero_4.jpg',
+        img: 'assets/web/hero_4-card.webp',
         title: 'Blood Donation Camp',
         desc: 'In collaboration with local hospitals, our NSS unit organized a blood donation camp on campus. Over 60 units were collected in a single day.'
       }
@@ -41,12 +40,14 @@
   const totalFlippable = pagesData.length + 1; // cover + content pages
 
   let overlay = null;
+  let settleTimer;
 
   /* ── Build the viewer DOM (once, lazily) ── */
   function buildViewer() {
-    const el = document.createElement('div');
+    const el = document.createElement('dialog');
     el.className = 'book-overlay';
     el.id = 'magazine-viewer';
+    el.setAttribute('aria-label', 'NSS magazine');
 
     let pagesHTML = '';
 
@@ -54,7 +55,7 @@
     pagesHTML += `
       <div class="book-page" data-index="0" style="z-index: ${totalFlippable + 1};">
         <div class="page-front page-cover-front">
-          <img src="assets/photos/hero_1.jpg" class="cover-photo" alt="">
+          <img src="assets/web/hero_1-card.webp" class="cover-photo" alt="">
           <div class="cover-content">
             <img src="assets/nss_logo.png" alt="NSS" class="cover-logo">
             <h2>NSS MAGAZINE</h2>
@@ -62,7 +63,7 @@
         </div>
         <div class="page-back">
           <div class="page-content">
-            <img src="assets/photos/hero_1.jpg" class="page-img" alt="">
+            <img src="assets/web/hero_1-card.webp" class="page-img" alt="">
             <div class="page-title">Foreword</div>
             <p class="page-desc">Welcome to the inaugural edition of our NSS Magazine. This visual journey captures the heart and soul of our unit's impact on community and nation.</p>
             <span class="page-number">1</span>
@@ -136,19 +137,16 @@
 
   /* ── Update nav button visibility ── */
   function updateNav() {
-    const nav = document.getElementById('book-nav');
     const prevBtn = document.getElementById('book-prev');
     const nextBtn = document.getElementById('book-next');
-
-    // Show nav once book is opened, hide at back cover
-    if (isOpened && !isAtBack) {
-      nav.classList.add('visible');
-    } else if (!isOpened) {
-      nav.classList.remove('visible');
-    }
-
     prevBtn.disabled = (currentFlip <= 0);
     nextBtn.disabled = (currentFlip >= totalFlippable);
+    overlay.querySelectorAll('.book-page').forEach((page, index) => {
+      page.setAttribute('aria-hidden', String(index !== currentFlip));
+      page.querySelector('.page-back').setAttribute('aria-hidden', 'true');
+    });
+    document.getElementById('book-left').setAttribute('aria-hidden', String(!isOpened || isAtBack));
+    overlay.querySelector('.back-cover-panel').setAttribute('aria-hidden', String(!isAtBack));
   }
 
   /* ═══════════════════════════
@@ -169,11 +167,6 @@
     container.classList.add('state-back');
     isAtBack = true;
 
-    // Hide nav after a moment
-    setTimeout(() => {
-      const nav = document.getElementById('book-nav');
-      nav.classList.remove('visible');
-    }, 400);
   }
 
   function transitionToClosed() {
@@ -200,10 +193,12 @@
     }
 
     pageEl.classList.add('flipped');
+    pageEl.style.zIndex = currentFlip + totalFlippable + 2;
     currentFlip++;
 
     // After flip animation, update content
-    setTimeout(() => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
       updateLeftContent();
 
       // If we just flipped the last page, transition to back cover
@@ -212,7 +207,7 @@
       }
 
       updateNav();
-    }, 500);
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
 
     updateNav();
   }
@@ -231,8 +226,10 @@
     if (!pageEl) return;
 
     pageEl.classList.remove('flipped');
+    pageEl.style.zIndex = totalFlippable + 1 - currentFlip;
 
-    setTimeout(() => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
       updateLeftContent();
 
       // If we just un-flipped the cover, close the book
@@ -241,7 +238,7 @@
       }
 
       updateNav();
-    }, 500);
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
 
     updateNav();
   }
@@ -251,7 +248,11 @@
      ═══════════════════════════ */
 
   function openViewer() {
-    if (!overlay) overlay = buildViewer();
+    if (!overlay) {
+      overlay = buildViewer();
+      attachEvents();
+    }
+    clearTimeout(settleTimer);
 
     // Reset everything
     currentFlip = 0;
@@ -261,23 +262,21 @@
     const container = document.getElementById('book-container');
     container.className = 'book-container state-closed';
 
-    document.querySelectorAll('.book-page').forEach(p => {
+    document.querySelectorAll('.book-page').forEach((p, index) => {
       p.classList.remove('flipped', 'dragging');
       p.style.transform = '';
+      p.style.zIndex = totalFlippable + 1 - index;
     });
 
     document.getElementById('book-left').innerHTML = '';
-    document.getElementById('book-nav').classList.remove('visible');
+    updateNav();
 
-    overlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    attachEvents();
+    overlay.showModal();
   }
 
   function closeViewer() {
     if (!overlay) return;
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
+    overlay.close();
   }
 
   /* ═══════════════════════════
@@ -304,9 +303,7 @@
     document.getElementById('book-left').onclick = flipBackward;
 
     // Keyboard
-    document.onkeydown = (e) => {
-      if (!overlay || !overlay.classList.contains('active')) return;
-      if (e.key === 'Escape') closeViewer();
+    overlay.onkeydown = (e) => {
       if (e.key === 'ArrowRight') flipForward();
       if (e.key === 'ArrowLeft') flipBackward();
     };
@@ -322,60 +319,28 @@
 
   function setupDrag() {
     document.querySelectorAll('.book-page').forEach(page => {
-      let startX = 0;
-      let isDragging = false;
-
-      page.addEventListener('mousedown', (e) => {
-        const idx = parseInt(page.dataset.index);
-        if (idx !== currentFlip || page.classList.contains('flipped')) return;
-        startX = e.clientX;
-        isDragging = true;
+      let startX;
+      page.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || Number(page.dataset.index) !== currentFlip) return;
+        startX = event.clientX;
+        page.setPointerCapture(event.pointerId);
+      });
+      page.addEventListener('pointermove', event => {
+        if (startX === undefined) return;
+        const distance = Math.max(0, startX - event.clientX);
         page.classList.add('dragging');
-        e.preventDefault();
+        page.style.transform = 'rotateY(-' + Math.min(180, distance / 2.5) + 'deg)';
       });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const dx = startX - e.clientX;
-        const angle = Math.max(-180, Math.min(0, -(dx / 2.5)));
-        page.style.transform = `rotateY(${angle}deg)`;
-      });
-
-      window.addEventListener('mouseup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
+      function finishDrag(event) {
+        if (startX === undefined) return;
+        const forward = event.type === 'pointerup' && startX - event.clientX > 50;
+        startX = undefined;
         page.classList.remove('dragging');
         page.style.transform = '';
-        const dx = startX - e.clientX;
-        if (dx > 70) {
-          flipForward();
-        }
-      });
-
-      // Touch support
-      page.addEventListener('touchstart', (e) => {
-        const idx = parseInt(page.dataset.index);
-        if (idx !== currentFlip || page.classList.contains('flipped')) return;
-        startX = e.touches[0].clientX;
-        isDragging = true;
-        page.classList.add('dragging');
-      }, { passive: true });
-
-      page.addEventListener('touchmove', (e) => {
-        if (!isDragging) return;
-        const dx = startX - e.touches[0].clientX;
-        const angle = Math.max(-180, Math.min(0, -(dx / 2.5)));
-        page.style.transform = `rotateY(${angle}deg)`;
-      }, { passive: true });
-
-      page.addEventListener('touchend', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        page.classList.remove('dragging');
-        page.style.transform = '';
-        const dx = startX - (e.changedTouches[0]?.clientX || startX);
-        if (dx > 50) flipForward();
-      });
+        if (forward) flipForward();
+      }
+      page.addEventListener('pointerup', finishDrag);
+      page.addEventListener('pointercancel', finishDrag);
     });
   }
 

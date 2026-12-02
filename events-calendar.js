@@ -68,8 +68,8 @@
   ];
 
   /* --- Calendar Range Bounds --- */
-  const START_DATE = new Date('2025-07-01');
-  const END_DATE = new Date('2026-02-28');
+  const START_DATE = new Date(2025, 6, 1);
+  const END_DATE = new Date(2026, 1, 28);
 
   /* --- State Variables --- */
   let currentYear = 2026;
@@ -84,12 +84,23 @@
   /* --- Initialize Events and Listeners --- */
   document.addEventListener('DOMContentLoaded', () => {
     initTabSystem();
-    initCalendarWidget();
+    // The archive is unpublished. Initialize only when its pane is shown.
+    const pane = document.getElementById('tab-2025-26');
+    if (!pane) return;
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          observer.disconnect();
+          initCalendarWidget();
+        }
+      });
+      observer.observe(pane);
+    } else initCalendarWidget();
   });
 
   /* ─── 1. Tab System Logic ─── */
   function initTabSystem() {
-    const tabButtons = document.querySelectorAll('.events-tab-btn');
+    const tabButtons = document.querySelectorAll('.events-tab-btn[data-tab]');
     const tabPanes = document.querySelectorAll('.events-tab-pane');
 
     tabButtons.forEach(btn => {
@@ -109,10 +120,6 @@
           }
         });
 
-        // Trigger ScrollTrigger refresh in case GSAP is watching this area
-        if (typeof ScrollTrigger !== 'undefined') {
-          ScrollTrigger.refresh();
-        }
       });
     });
   }
@@ -216,13 +223,15 @@
     let firstEventDay = null;
 
     for (let day = 1; day <= totalDays; day++) {
-      const cell = document.createElement('div');
+      const dayEvents = eventsByDay[day];
+      const cell = document.createElement(dayEvents ? 'button' : 'div');
       cell.className = 'calendar-day-cell active-day';
       cell.textContent = day;
 
-      const dayEvents = eventsByDay[day];
       if (dayEvents && dayEvents.length > 0) {
         cell.classList.add('has-event');
+        cell.setAttribute('aria-label', day + ' ' + MONTH_NAMES[currentMonthIndex] + ', ' + dayEvents.map(ev => ev.title).join(', '));
+        cell.setAttribute('aria-pressed', 'false');
         if (!firstEventDay) {
           firstEventDay = day; // Track the first day with an event to auto-select it
         }
@@ -252,11 +261,15 @@
   /* Helper to select a day cell and load details */
   function selectDayCell(cellElement, day, events) {
     // Clear previous selected styling
-    const cells = document.querySelectorAll('.calendar-day-cell');
-    cells.forEach(c => c.classList.remove('selected-day'));
+    const cells = document.querySelectorAll('.calendar-day-cell.has-event');
+    cells.forEach(c => {
+      c.classList.remove('selected-day');
+      c.setAttribute('aria-pressed', 'false');
+    });
 
     // Highlight clicked cell
     cellElement.classList.add('selected-day');
+    cellElement.setAttribute('aria-pressed', 'true');
 
     // Update detail pane on the right
     renderEventDetails(events, day);
@@ -327,13 +340,14 @@
     let lightbox = document.getElementById('home-lightbox');
     if (!lightbox) {
       // Build lightbox dynamically if it doesn't exist
-      lightbox = document.createElement('div');
+      lightbox = document.createElement('dialog');
+      lightbox.setAttribute('aria-label', 'Calendar event photo');
       lightbox.id = 'home-lightbox';
       lightbox.className = 'lightbox-overlay';
       lightbox.innerHTML = `
         <button class="lightbox-close" id="home-lightbox-close" aria-label="Close image">&times;</button>
         <div class="lightbox-content">
-          <img src="" alt="Event photo" id="home-lightbox-img" />
+          <img alt="Event photo" id="home-lightbox-img" />
         </div>
       `;
       document.body.appendChild(lightbox);
@@ -341,7 +355,7 @@
       // Event listeners
       lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox || e.target.id === 'home-lightbox-close') {
-          closeHomeLightbox();
+          lightbox.close();
         }
       });
     }
@@ -349,21 +363,7 @@
     const img = document.getElementById('home-lightbox-img');
     if (img) img.src = src;
 
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-
-    // Escape key
-    document.onkeydown = (e) => {
-      if (e.key === 'Escape') closeHomeLightbox();
-    };
-  }
-
-  function closeHomeLightbox() {
-    const lightbox = document.getElementById('home-lightbox');
-    if (lightbox) {
-      lightbox.classList.remove('active');
-      document.body.style.overflow = '';
-    }
+    lightbox.showModal();
   }
 
   /* ─── 6. Parsing Date Utility ─── */

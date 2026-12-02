@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/webp" href="assets/web/nss_logo-nav.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Teams - NSS TSEC Mumbai</title>
   
@@ -12,7 +13,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -22,22 +23,24 @@
   <!-- Preloader & Offline Screen -->
   <script src="preloader.js"></script>
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- Cinematic Navbar -->
   <header id="navbar" class="scrolled"> <!-- Force scrolled status for separate pages for visibility -->
     <div class="container">
       
-      <nav>
+      <nav aria-label="Main navigation">
         <div class="brand">
-          <img src="assets/nss_logo.png" alt="NSS Logo" id="nss-logo" class="logo" />
+          <img src="assets/web/nss_logo-nav.webp" alt="NSS logo" id="nss-logo" class="logo" />
           <div class="brand-text">
-            <h1>NATIONAL SERVICE SCHEME</h1>
+            <strong>NATIONAL SERVICE SCHEME</strong>
             <span>"NOT ME BUT YOU"</span>
           </div>
         </div>
-        <ul class="nav-links">
+        <button class="menu-toggle" aria-controls="primary-links" aria-expanded="false" hidden>Menu</button>
+        <ul class="nav-links" id="primary-links">
           <li><a href="index.html#home">Home</a></li>
           <li><a href="events.html">Events</a></li>
-          <li><a href="teams.html" class="active">Teams</a></li>
+          <li><a href="teams.html" class="active" aria-current="page">Teams</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -45,22 +48,22 @@
     </div>
   </header>
 
-  <main style="padding-top: 100px;"> <!-- Space for fixed navbar -->
+  <main id="main" class="interior-page"> <!-- Space for fixed navbar -->
     
     <!-- Teams Section -->
     <section id="team" class="team-section section-padding">
       <div class="container">
         <!-- Faculty Advisors Heading -->
-        <div class="section-header" style="margin-top: 40px;">
-          <h2 class="team-title">Faculty Advisors</h2>
+        <div class="section-header">
+          <h1 class="team-title">Faculty Advisors</h1>
           <div class="divider"></div>
         </div>
           <div class="team-grid faculty-grid">
             <!-- Faculty 1 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="assets/photos/pricipal.png.png" alt="Faculty Name">
+                  <img decoding="async" src="assets/photos/pricipal.png.png" alt="Dr. S.M. Ganechari">
                   <div class="team-hover-overlay">
                     <span class="hover-word">“NSS shapes our students into responsible, compassionate citizens through selfless service and real-world learning.”
 </span>
@@ -68,38 +71,38 @@
                 </div>
               </div>
               <div class="team-info">
-                <h4>Dr. S.M. Ganechari.</h4>
-                <h3>Principal & Chief Advisor</h3>
+                <h2>Dr. S.M. Ganechari.</h2>
+                <p>Principal & Chief Advisor</p>
                 
               </div>
             </div>
             <!-- Faculty 2 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="assets/photos/po.png.png" alt="Faculty Name">
+                  <img decoding="async" src="assets/photos/po.png.png" alt="Dr. Suresh Pathak">
                   <div class="team-hover-overlay">
                     <span class="hover-word">"I see NSS as a platform where students turn their energy into meaningful social impact while growing as leaders.”</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>DR.Suresh Pathak</h4>
+                <h2>DR.Suresh Pathak</h2>
                 <p>Programme Officer</p>
               </div>
             </div>
             <!-- Faculty 3 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Dr. Nirmala Kamble">
+                  <span class="portrait-initials" aria-hidden="true">NK</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">“NSS encourages students to serve society with dedication and compassion.”</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Dr. Nirmala Kamble</h4>
+                <h2>Dr. Nirmala Kamble</h2>
                 <p>Programme Officer</p>
               </div>
             </div>
@@ -110,87 +113,86 @@
           <div class="team-grid five-frame-grid" style="margin-top: 40px;">
             <!-- Frame 1 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Ajay Chawda">
+                  <span class="portrait-initials" aria-hidden="true">AC</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Ajay Chawda</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Ajay Chawda</h4>
+                <h2>Ajay Chawda</h2>
                 <p>Faculty</p>
               </div>
             </div>
             <!-- Frame 2 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Alok Pandey">
+                  <span class="portrait-initials" aria-hidden="true">AP</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Alok Pandey</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Alok Pandey</h4>
+                <h2>Alok Pandey</h2>
                 <p>Faculty</p>
               </div>
             </div>
             <!-- Frame 3 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Naman Taneja">
+                  <span class="portrait-initials" aria-hidden="true">NT</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Naman Taneja</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Naman Taneja</h4>
+                <h2>Naman Taneja</h2>
                 <p>Faculty</p>
               </div>
             </div>
             <!-- Frame 4 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Vandana Prabhu">
+                  <span class="portrait-initials" aria-hidden="true">VP</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Vandana Prabhu</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Vandana Prabhu</h4>
+                <h2>Vandana Prabhu</h2>
                 <p>Faculty</p>
               </div>
             </div>
             <!-- Frame 5 -->
             <div class="team-card">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Kavita Dhiwar">
+                  <span class="portrait-initials" aria-hidden="true">KD</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Kavita Dhiwar</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Kavita Dhiwar</h4>
+                <h2>Kavita Dhiwar</h2>
                 <p>Faculty</p>
               </div>
             </div>
           </div>
-        </div>
 
         <!-- Council Section -->
         <!-- Upgraded Council Section -->
         <div id="council-upgraded-section" class="council-upgraded-section">
           <!-- Council Heading -->
-          <div class="section-header" style="margin-top: 80px;">
+          <div class="section-header">
             <h2 class="team-title">NSS Leadership</h2>
             <div class="divider"></div>
           </div>
@@ -200,80 +202,80 @@
             
             <!-- Leader 1: Bhavesh Chaudhary -->
             <div class="team-card leader-card-large">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Bhavesh Chaudhary">
+                  <span class="portrait-initials" aria-hidden="true">BC</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">"taking initiative and empowering my team.”</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Bhavesh Chaudhary</h4>
+                <h3>Bhavesh Chaudhary</h3>
                 <p>Youth President</p>
               </div>
             </div>
 
             <!-- Leader 2: Aditi Singh -->
             <div class="team-card leader-card-large">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Aditi Singh">
+                  <span class="portrait-initials" aria-hidden="true">AS</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Driven</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Aditi Singh</h4>
+                <h3>Aditi Singh</h3>
                 <p>Youth President</p>
               </div>
             </div>
 
             <!-- Leader 3: Siddhant Bhandari -->
             <div class="team-card leader-card-large">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Siddhant Bhandari">
+                  <span class="portrait-initials" aria-hidden="true">SB</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Innovative</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Siddhant Bhandari</h4>
+                <h3>Siddhant Bhandari</h3>
                 <p>Technical Head</p>
               </div>
             </div>
 
             <!-- Leader 4: Adarsh Pandey -->
             <div class="team-card leader-card-large">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Adarsh Pandey">
+                  <span class="portrait-initials" aria-hidden="true">AP</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Proactive</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Adarsh Pandey</h4>
+                <h3>Adarsh Pandey</h3>
                 <p>Event Management Head</p>
               </div>
             </div>
 
             <!-- Leader 5: Kartik Gupta -->
             <div class="team-card leader-card-large">
-              <div class="team-card-inner">
+              <div class="team-card-inner" tabindex="0">
                 <div class="team-img-container">
-                  <img src="https://placehold.co/400x500" alt="Kartik Gupta">
+                  <span class="portrait-initials" aria-hidden="true">KG</span>
                   <div class="team-hover-overlay">
                     <span class="hover-word">Determined</span>
                   </div>
                 </div>
               </div>
               <div class="team-info">
-                <h4>Kartik Gupta</h4>
+                <h3>Kartik Gupta</h3>
                 <p>Asst. Technical Head</p>
               </div>
             </div>
@@ -287,245 +289,246 @@
           </div>
 
           <!-- Slideshow/Carousel Container -->
-          <div class="marquee-slideshow-container" id="council-marquee-container">
+          <button class="council-toggle" hidden>Pause council slideshow</button>
+          <div class="marquee-slideshow-container" id="council-marquee-container" tabindex="0" role="region" aria-label="NSS council members">
             <div class="marquee-slideshow-track" id="council-marquee-track">
               
               <!-- Member 1: Devkar Susmita -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Devkar Susmita">
+                    <span class="portrait-initials" aria-hidden="true">DS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Devkar Susmita</h4>
+                  <h3>Devkar Susmita</h3>
                   <p>PR & Team Lead</p>
                 </div>
               </div>
               
               <!-- Member 2: Samiksha Singh -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Samiksha Singh">
+                    <span class="portrait-initials" aria-hidden="true">SS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Samiksha Singh</h4>
+                  <h3>Samiksha Singh</h3>
                   <p>Team Leader</p>
                 </div>
               </div>
               
               <!-- Member 3: Samiksha Shetty -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Samiksha Shetty">
+                    <span class="portrait-initials" aria-hidden="true">SS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Samiksha Shetty</h4>
+                  <h3>Samiksha Shetty</h3>
                   <p>PR & Representative</p>
                 </div>
               </div>
               
               <!-- Member 4: Vaibhavi Mathpati -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Vaibhavi Mathpati">
+                    <span class="portrait-initials" aria-hidden="true">VM</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Vaibhavi Mathpati</h4>
+                  <h3>Vaibhavi Mathpati</h3>
                   <p>Creative Member</p>
                 </div>
               </div>
               
               <!-- Member 5: Shomya Shukla -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Shomya Shukla">
+                    <span class="portrait-initials" aria-hidden="true">SS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Shomya Shukla</h4>
+                  <h3>Shomya Shukla</h3>
                   <p>Attendance & Records Manager</p>
                 </div>
               </div>
               
               <!-- Member 6: Om Jalela -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Om Jalela">
+                    <span class="portrait-initials" aria-hidden="true">OJ</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Om Jalela</h4>
+                  <h3>Om Jalela</h3>
                   <p>Cinematography Head</p>
                 </div>
               </div>
               
               <!-- Member 7: Ansh Jaiswal -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Ansh Jaiswal">
+                    <span class="portrait-initials" aria-hidden="true">AJ</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Ansh Jaiswal</h4>
+                  <h3>Ansh Jaiswal</h3>
                   <p>Asst. Event Manager</p>
                 </div>
               </div>
               
               <!-- Member 8: Dhruvika Survase -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Dhruvika Survase">
+                    <span class="portrait-initials" aria-hidden="true">DS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Dhruvika Survase</h4>
+                  <h3>Dhruvika Survase</h3>
                   <p>Committee Executive</p>
                 </div>
               </div>
               
               <!-- Member 9: Trilok Bhatt -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Trilok Bhatt">
+                    <span class="portrait-initials" aria-hidden="true">TB</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Trilok Bhatt</h4>
+                  <h3>Trilok Bhatt</h3>
                   <p>Media Cell Manager</p>
                 </div>
               </div>
               
               <!-- Member 10: Yash Patne -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Yash Patne">
+                    <span class="portrait-initials" aria-hidden="true">YP</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Yash Patne</h4>
+                  <h3>Yash Patne</h3>
                   <p>Technical Member</p>
                 </div>
               </div>
               
               <!-- Member 11: Taniksha Komule -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Taniksha Komule">
+                    <span class="portrait-initials" aria-hidden="true">TK</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Taniksha Komule</h4>
+                  <h3>Taniksha Komule</h3>
                   <p>Creative Team</p>
                 </div>
               </div>
               
               <!-- Member 12: Taniksha Pokhriyal -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Taniksha Pokhriyal">
+                    <span class="portrait-initials" aria-hidden="true">TP</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Taniksha Pokhriyal</h4>
+                  <h3>Taniksha Pokhriyal</h3>
                   <p>Team Lead</p>
                 </div>
               </div>
               
               <!-- Member 13: Jayani Salongkar -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Jayani Salongkar">
+                    <span class="portrait-initials" aria-hidden="true">JS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Jayani Salongkar</h4>
+                  <h3>Jayani Salongkar</h3>
                   <p>Creative & Design</p>
                 </div>
               </div>
               
               <!-- Member 14: Shraddha Ghadge -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Shraddha Ghadge">
+                    <span class="portrait-initials" aria-hidden="true">SG</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Shraddha Ghadge</h4>
+                  <h3>Shraddha Ghadge</h3>
                   <p>Team Lead & Discipline Incharge</p>
                 </div>
               </div>
               
               <!-- Member 15: Rahul Soni -->
               <div class="team-card slide-card">
-                <div class="team-card-inner">
+                <div class="team-card-inner" tabindex="0">
                   <div class="team-img-container">
-                    <img src="https://placehold.co/400x500" alt="Rahul Soni">
+                    <span class="portrait-initials" aria-hidden="true">RS</span>
                     <div class="team-hover-overlay">
                       <span class="hover-word">NSS TSEC</span>
                     </div>
                   </div>
                 </div>
                 <div class="team-info">
-                  <h4>Rahul Soni</h4>
+                  <h3>Rahul Soni</h3>
                   <p>Technical Manager</p>
                 </div>
               </div>
@@ -533,7 +536,6 @@
             </div>
           </div>
           
-        </div>
         </div>
       </div>
     </section>
@@ -550,8 +552,8 @@
           <table class="core-committee-table">
             <thead>
               <tr>
-                <th>NAME</th>
-                <th>DESIGNATION</th>
+                <th scope="col">NAME</th>
+                <th scope="col">DESIGNATION</th>
               </tr>
             </thead>
             <tbody>
@@ -686,9 +688,6 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

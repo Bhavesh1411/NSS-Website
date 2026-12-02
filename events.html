@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/webp" href="assets/web/nss_logo-nav.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Activities - NSS TSEC Mumbai</title>
   
@@ -12,7 +13,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -23,20 +24,22 @@
   <!-- Preloader & Offline Screen -->
   <script src="preloader.js"></script>
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- Cinematic Navbar -->
   <header id="navbar" class="scrolled">
     <div class="container">
-      <nav>
+      <nav aria-label="Main navigation">
         <div class="brand">
-          <img src="assets/nss_logo.png" alt="NSS Logo" id="nss-logo" class="logo" />
+          <img src="assets/web/nss_logo-nav.webp" alt="NSS logo" id="nss-logo" class="logo" />
           <div class="brand-text">
-            <h1>NATIONAL SERVICE SCHEME</h1>
+            <strong>NATIONAL SERVICE SCHEME</strong>
             <span>"NOT ME BUT YOU"</span>
           </div>
         </div>
-        <ul class="nav-links">
+        <button class="menu-toggle" aria-controls="primary-links" aria-expanded="false" hidden>Menu</button>
+        <ul class="nav-links" id="primary-links">
           <li><a href="index.html#home">Home</a></li>
-          <li><a href="events.html" class="active">Events</a></li>
+          <li><a href="events.html" class="active" aria-current="page">Events</a></li>
           <li><a href="teams.html">Teams</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -45,12 +48,12 @@
     </div>
   </header>
 
-  <main style="padding-top: 100px;">
+  <main id="main" class="interior-page">
 
     <!-- Hero Banner -->
     <section class="timeline-hero">
       <div class="container">
-        <h2 class="timeline-hero-title">Our Activities / Programmes</h2>
+        <h1 class="timeline-hero-title">Our Activities / Programmes</h1>
         <p class="timeline-hero-subtitle">A timeline of all NSS activities conducted at TSEC</p>
         <div class="divider" style="margin: 24px auto 0;"></div>
       </div>
@@ -73,7 +76,7 @@
             <button class="filter-chip is-active" data-tag="all" id="chip-all">All</button>
           </div>
         </div>
-        <p class="filter-no-results" id="filter-no-results" hidden>No events match your search.</p>
+        <p class="filter-no-results" id="filter-no-results" role="status" hidden>No events match your search.</p>
       </div>
     </section>
 
@@ -119,12 +122,12 @@
     </footer>
     
     <!-- Image Lightbox Modal -->
-    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Event Image">
+    <dialog class="lightbox-overlay" id="lightbox" aria-label="Event Image">
       <button class="lightbox-close" id="lightbox-close" aria-label="Close image">&times;</button>
       <div class="lightbox-content">
-        <img src="" alt="Event photo" id="lightbox-img" />
+        <img alt="Event photo" id="lightbox-img" />
       </div>
-    </div>
+    </dialog>
     
   </main>
 

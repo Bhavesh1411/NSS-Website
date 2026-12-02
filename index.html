@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/webp" href="assets/web/nss_logo-nav.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TSEC NSS UNIT Mumbai - National Service Scheme</title>
   
@@ -12,7 +13,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=Poppins:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,700&family=League+Spartan:wght@700&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Poppins:wght@400;500&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=League+Spartan:wght@700&amp;family=Cormorant+Garamond:ital,wght@1,600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -22,28 +23,28 @@
   <link rel="stylesheet" href="magazine.css">
   <link rel="stylesheet" href="events-calendar.css">
 
-  <!-- Lottie Player for Animated Illustrations -->
-  <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.8/dist/lottie-player.js"></script>
 </head>
-<body>
+<body id="home">
   <!-- Cinematic First-Load Intro (homepage, session-once) -->
-  <script src="intro.js"></script>
+  <script defer src="intro.js"></script>
   <!-- Preloader & Offline Screen -->
   <script src="preloader.js"></script>
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- Cinematic Navbar -->
   <header id="navbar">
     <div class="container">
-      <nav>
+      <nav aria-label="Main navigation">
         <div class="brand">
-          <img src="assets/nss_logo.png" alt="NSS Logo" id="nss-logo" class="logo" />
+          <img src="assets/web/nss_logo-nav.webp" alt="NSS logo" id="nss-logo" class="logo" />
           <div class="brand-text">
-            <h1>NATIONAL SERVICE SCHEME</h1>
+            <strong>NATIONAL SERVICE SCHEME</strong>
             <span>"NOT ME BUT YOU"</span>
           </div>
         </div>
-        <ul class="nav-links">
-          <li><a href="#home" class="active">Home</a></li>
+        <button class="menu-toggle" aria-controls="primary-links" aria-expanded="false" hidden>Menu</button>
+        <ul class="nav-links" id="primary-links">
+          <li><a href="#home" class="active" aria-current="page">Home</a></li>
           <li><a href="events.html">Events</a></li>
           <li><a href="teams.html">Teams</a></li>
           <li><a href="testimonials.html">Testimonials</a></li>
@@ -53,7 +54,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- Cinematic Hero Section - Pure Image Slider -->
     <section id="hero" class="hero-slider-container">
       <div id="hero-slider" class="hero-slider">
@@ -65,27 +66,27 @@
         
         <!-- Slide 1 -->
         <div class="slide active">
-          <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/photos/hero_1.jpg');"></div>
+          <img class="slide-bg" src="assets/web/hero_1-wide.webp" alt="" fetchpriority="high">
         </div>
 
         <!-- Slide 2 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/photos/hero_2.jpg');"></div>
+          <img class="slide-bg" data-src="assets/web/hero_2-wide.webp" alt="">
         </div>
 
         <!-- Slide 3 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/photos/hero_3.png');"></div>
+          <img class="slide-bg" data-src="assets/web/hero_3-wide.webp" alt="">
         </div>
 
         <!-- Slide 4 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/photos/hero_4.jpg');"></div>
+          <img class="slide-bg" data-src="assets/web/hero_4-wide.webp" alt="">
         </div>
 
         <!-- Slide 5 -->
         <div class="slide">
-          <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('assets/photos/hero_5.jpg');"></div>
+          <img class="slide-bg" data-src="assets/web/hero_5-wide.webp" alt="">
         </div>
       </div>
 
@@ -100,16 +101,19 @@
       </div>
 
       <!-- Slider dots -->
-      <div class="slider-dots"></div>
+      <div class="hero-pagination">
+        <div class="slider-dots"></div>
+        <button type="button" class="slider-toggle" aria-label="Pause slideshow" hidden>Ⅱ</button>
+      </div>
     </section>
 
     <!-- Who We Are Section -->
     <section id="who-we-are" class="who-we-are-section section-padding" style="position: relative; overflow: hidden;">
-      <div class="container who-we-are-grid">
+      <div id="about" class="container who-we-are-grid">
         <!-- Left Side: Logo -->
         <div class="who-we-are-logo-col">
           <div class="logo-wrapper">
-            <img src="assets/nss_logo.png" alt="NSS Logo large" class="nss-logo-large">
+            <img loading="lazy" src="assets/nss_logo.png" alt="National Service Scheme emblem" class="nss-logo-large">
           </div>
         </div>
 
@@ -125,12 +129,11 @@
 
       <!-- Subtle Lottie: Heart/Community illustration (bottom-right corner) -->
       <lottie-player
-        src="https://assets3.lottiefiles.com/packages/lf20_s2lryxtd.json"
+        data-src="https://assets3.lottiefiles.com/packages/lf20_s2lryxtd.json"
         background="transparent"
         speed="0.6"
         class="lottie-accent lottie-about"
         loop
-        autoplay
         aria-hidden="true"
       ></lottie-player>
     </section>
@@ -147,7 +150,7 @@
           <!-- Card 1 -->
           <div class="objective-card">
             <div class="card-img-container">
-              <img src="assets/photos/hero_1.jpg" alt="Community Understanding">
+              <img loading="lazy" decoding="async" src="assets/web/hero_1-card.webp" alt="Community Understanding">
               <div class="card-slide-overlay">
                 <h3 class="card-title-hover">Community Understanding</h3>
                 <p class="card-desc">Develop awareness about real-world community challenges</p>
@@ -157,7 +160,7 @@
           <!-- Card 2 -->
           <div class="objective-card">
             <div class="card-img-container">
-              <img src="assets/photos/hero_2.jpg" alt="Assessment & Engagement">
+              <img loading="lazy" decoding="async" src="assets/web/hero_2-card.webp" alt="Assessment & Engagement">
               <div class="card-slide-overlay">
                 <h3 class="card-title-hover">Assessment & Engagement</h3>
                 <p class="card-desc">Actively participate and analyze social needs</p>
@@ -167,7 +170,7 @@
           <!-- Card 3 -->
           <div class="objective-card">
             <div class="card-img-container">
-              <img src="assets/photos/hero_3.png" alt="Competence Development">
+              <img loading="lazy" decoding="async" src="assets/web/hero_3-card.webp" alt="Competence Development">
               <div class="card-slide-overlay">
                 <h3 class="card-title-hover">Competence Development</h3>
                 <p class="card-desc">Build skills through practical social work experiences</p>
@@ -177,7 +180,7 @@
           <!-- Card 4 -->
           <div class="objective-card">
             <div class="card-img-container">
-              <img src="assets/photos/hero_4.jpg" alt="Leadership & Democracy">
+              <img loading="lazy" decoding="async" src="assets/web/hero_4-card.webp" alt="Leadership & Democracy">
               <div class="card-slide-overlay">
                 <h3 class="card-title-hover">Leadership & Democracy</h3>
                 <p class="card-desc">Encourage leadership and democratic values among youth</p>
@@ -189,12 +192,11 @@
 
       <!-- Subtle Lottie: Plant growing illustration (top-left corner) -->
       <lottie-player
-        src="https://assets5.lottiefiles.com/packages/lf20_myejiggj.json"
+        data-src="https://assets5.lottiefiles.com/packages/lf20_myejiggj.json"
         background="transparent"
         speed="0.5"
         class="lottie-accent lottie-objectives"
         loop
-        autoplay
         aria-hidden="true"
       ></lottie-player>
     </section>
@@ -220,7 +222,7 @@
             <!-- Card 1: Yoga Day 2026 -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/international-yoga day.jpg" alt="International Yoga Day 2026">
+                <img loading="lazy" decoding="async" src="assets/web/international-yoga day-card.webp" alt="International Yoga Day 2026">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">International Yoga Day 2026</h3>
                 </div>
@@ -230,7 +232,7 @@
             <!-- Card 2: Kargil Diwas Celebration -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/Kargil Diwas.jpg" alt="Kargil Diwas Celebration">
+                <img loading="lazy" decoding="async" src="assets/web/Kargil Diwas-card.webp" alt="Kargil Diwas Celebration">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Kargil Diwas Celebration</h3>
                 </div>
@@ -240,7 +242,7 @@
             <!-- Card 3: Tree Plantation Drive 2026 -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/tree plantation.jpg" alt="Tree Plantation Drive 2026">
+                <img loading="lazy" decoding="async" src="assets/web/tree plantation-card.webp" alt="Tree Plantation Drive 2026">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Tree Plantation Drive 2026</h3>
                 </div>
@@ -250,7 +252,7 @@
             <!-- Card 3: Independence Day 2026 -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/independence day.jpg" alt="Independence Day 2026">
+                <img loading="lazy" decoding="async" src="assets/web/independence day-card.webp" alt="Independence Day 2026">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Independence Day 2026</h3>
                 </div>
@@ -260,7 +262,7 @@
             <!-- Card 4: Ganpati Visarjan 2026 -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/ganpati vishrajan.jpg" alt="Ganpati Visarjan 2026">
+                <img loading="lazy" decoding="async" src="assets/web/ganpati vishrajan-card.webp" alt="Ganpati Visarjan 2026">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Ganpati Visarjan 2026</h3>
                 </div>
@@ -270,7 +272,7 @@
             <!-- Card 5: Helping Traffic Management in Visarjan -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/traffic management ganpati vishrajan.jpg" alt="Helping Traffic Management in Visarjan">
+                <img loading="lazy" decoding="async" src="assets/web/traffic management ganpati vishrajan-card.webp" alt="Helping Traffic Management in Visarjan">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Traffic Management in Visarjan</h3>
                 </div>
@@ -280,7 +282,7 @@
             <!-- Card 6: Beach Cleaning Drive -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/beach-cleaning.jpeg" alt="Beach Cleaning Drive">
+                <img loading="lazy" decoding="async" src="assets/web/beach-cleaning-card.webp" alt="Beach Cleaning Drive">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Beach Cleaning Drive</h3>
                 </div>
@@ -290,7 +292,7 @@
             <!-- Card 7: Health Checkup Camp -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/health-checkup.jpg" alt="Health Checkup Camp">
+                <img loading="lazy" decoding="async" src="assets/web/health-checkup-card.webp" alt="Health Checkup Camp">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Health Checkup Camp</h3>
                 </div>
@@ -300,7 +302,7 @@
             <!-- Card 9: SGNP Kanheri Caves Visit -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/kanheri caves.jpg" alt="SGNP Kanheri Caves Visit">
+                <img loading="lazy" decoding="async" src="assets/web/kanheri caves-card.webp" alt="SGNP Kanheri Caves Visit">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">SGNP Kanheri Caves Visit</h3>
                 </div>
@@ -310,7 +312,7 @@
             <!-- Card 10: NSS Orientation -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/nss-orientation.jpg" alt="NSS Orientation">
+                <img loading="lazy" decoding="async" src="assets/web/nss-orientation-card.webp" alt="NSS Orientation">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">NSS Orientation</h3>
                 </div>
@@ -320,7 +322,7 @@
             <!-- Card 11: Nasha Mukti Awareness -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/nasha-mukti.jpg" alt="Nasha Mukti Awareness">
+                <img loading="lazy" decoding="async" src="assets/web/nasha-mukti-card.webp" alt="Nasha Mukti Awareness">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Nasha Mukti Awareness</h3>
                 </div>
@@ -330,7 +332,7 @@
             <!-- Card 12: Karuna -->
             <div class="event-card">
               <div class="card-img-container">
-                <img src="assets/Events/Karuna 2026.jpg" alt="Karuna">
+                <img loading="lazy" decoding="async" src="assets/web/Karuna 2026-card.webp" alt="Karuna">
                 <div class="card-slide-overlay">
                   <h3 class="card-title-hover">Karuna</h3>
                 </div>
@@ -367,7 +369,7 @@
                 <div class="weekday">Sa</div>
               </div>
 
-              <div class="calendar-days-grid" id="cal-days-grid" role="grid">
+              <div class="calendar-days-grid" id="cal-days-grid" role="group" aria-label="Days of the month">
                 <!-- Javascript dynamically populates cells -->
               </div>
             </div>
@@ -383,12 +385,11 @@
 
       <!-- Subtle Lottie: Waving flag illustration (bottom-right) -->
       <lottie-player
-        src="https://assets2.lottiefiles.com/packages/lf20_UJNc2t.json"
+        data-src="https://assets2.lottiefiles.com/packages/lf20_UJNc2t.json"
         background="transparent"
         speed="0.7"
         class="lottie-accent lottie-events"
         loop
-        autoplay
         aria-hidden="true"
       ></lottie-player>
     </section>
@@ -404,24 +405,24 @@
 
         <div class="magazine-covers">
           <!-- Magazine Cover 1 -->
-          <article class="magazine-card" id="magazine-card-1" role="button" tabindex="0" aria-label="Open NSS Impact 2026 Magazine">
-            <img src="assets/photos/hero_1.jpg" alt="NSS Impact 2026 Cover">
-            <div class="magazine-card-overlay">
+          <button type="button" class="magazine-card" id="magazine-card-1" aria-label="Open NSS Impact 2026 Magazine">
+            <img loading="lazy" decoding="async" src="assets/web/hero_1-card.webp" alt="NSS Impact 2026 Cover">
+            <span class="magazine-card-overlay">
               <span class="magazine-card-edition">Annual Edition</span>
-              <h3 class="magazine-card-title">NSS Impact 2026</h3>
+              <span class="magazine-card-title">NSS Impact 2026</span>
               <span class="magazine-card-cta">Read Magazine ↗</span>
-            </div>
-          </article>
+            </span>
+          </button>
 
           <!-- Magazine Cover 2 -->
-          <article class="magazine-card" id="magazine-card-2" role="button" tabindex="0" aria-label="Open NSS Activities Magazine">
-            <img src="assets/photos/hero_3.png" alt="NSS Activities Cover">
-            <div class="magazine-card-overlay">
+          <button type="button" class="magazine-card" id="magazine-card-2" aria-label="Open NSS Activities Magazine">
+            <img loading="lazy" decoding="async" src="assets/web/hero_3-card.webp" alt="NSS Activities Cover">
+            <span class="magazine-card-overlay">
               <span class="magazine-card-edition">Special Issue</span>
-              <h3 class="magazine-card-title">Our Activities</h3>
+              <span class="magazine-card-title">Our Activities</span>
               <span class="magazine-card-cta">Read Magazine ↗</span>
-            </div>
-          </article>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -468,7 +469,7 @@
           <div class="footer-map-side">
             <div class="footer-map-container">
               <a href="https://maps.app.goo.gl/1cJSEkku6nCB3DFB7" target="_blank" rel="noopener noreferrer" class="map-link">
-                <iframe
+                <iframe tabindex="-1"
                   src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3767.5737281905663!2d72.86493!3d19.213812!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b75d78c4f78d%3A0xda99279267c50407!2sThakur%20Shyamnarayan%20Engineering%20College!5e0!3m2!1sen!2sin!4v1775224237084!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
@@ -498,9 +499,6 @@
   </main>
 
   <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
   <script src="script.js"></script>
   <script src="magazine.js"></script>
   <script src="events-calendar.js"></script>

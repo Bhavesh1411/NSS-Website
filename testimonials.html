@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/webp" href="assets/web/nss_logo-nav.webp">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Voices of NSS - NSS TSEC Mumbai</title>
   
@@ -12,7 +13,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;600&amp;family=Poppins:wght@400;500;600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="style.css">
@@ -23,29 +24,31 @@
   <!-- Preloader & Offline Screen -->
   <script src="preloader.js"></script>
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- Cinematic Navbar -->
   <header id="navbar" class="scrolled">
     <div class="container">
-      <nav>
+      <nav aria-label="Main navigation">
         <div class="brand">
-          <img src="assets/nss_logo.png" alt="NSS Logo" id="nss-logo" class="logo" />
+          <img src="assets/web/nss_logo-nav.webp" alt="NSS logo" id="nss-logo" class="logo" />
           <div class="brand-text">
-            <h1>NATIONAL SERVICE SCHEME</h1>
+            <strong>NATIONAL SERVICE SCHEME</strong>
             <span>"NOT ME BUT YOU"</span>
           </div>
         </div>
-        <ul class="nav-links">
+        <button class="menu-toggle" aria-controls="primary-links" aria-expanded="false" hidden>Menu</button>
+        <ul class="nav-links" id="primary-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="events.html">Events</a></li>
           <li><a href="teams.html">Teams</a></li>
-          <li><a href="testimonials.html" class="active">Testimonials</a></li>
+          <li><a href="testimonials.html" class="active" aria-current="page">Testimonials</a></li>
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main style="padding-top: 100px;">
+  <main id="main" class="interior-page">
     
     <!-- Testimonials Hero section -->
     <section class="testimonials-hero section-padding">
@@ -62,14 +65,14 @@
           <!-- Testimonial 1 -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="assets/testimonials/tirtha.png" alt="Tirtha Pawar" style="object-fit: cover; object-position: center;">
-              <div class="card-overlay">
+              <img src="assets/web/tirtha-portrait.webp" alt="Tirtha Pawar" style="object-fit: cover; object-position: center;">
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Tirtha Pawar</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Volunteer</span>
                 <span class="volunteer-year">Batch 2025-26</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Tirtha Pawar</h3>
               <p class="volunteer-thought">"My one year journey in NSS has been a truly memorable and enriching experience. During this time, I actively participated in a 7-day special camp, where we conducted social awareness rallies and community service activities. I also took part in the 15th August rally around the local area, beach cleanliness drives, and tree plantation programs. These activities helped me develop teamwork and a strong sense of social responsibility. Overall, my NSS journey inspired me to contribute positively to society and become a more responsible citizen."</p>
               <button class="read-more-btn" data-id="1">Read More</button>
             </div>
@@ -78,14 +81,14 @@
           <!-- Testimonial 2 (Nitin Gupta) -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="assets/testimonials/Nitin.png" alt="Mr. Nitin Gupta" style="object-fit: cover; object-position: center;">
-              <div class="card-overlay">
+              <img src="assets/web/Nitin-portrait.webp" alt="Mr. Nitin Gupta" style="object-fit: cover; object-position: center;">
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Mr. Nitin Gupta</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Volunteer</span>
                 <span class="volunteer-year">Batch 2025-26</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Mr. Nitin Gupta</h3>
               <p class="volunteer-thought">"I am Mr. Nitin Gupta from the Electronics and Computer Engineering branch. When I first decided to join the National Service Scheme (NSS), I had very little idea of what it truly meant to serve society and the nation. I thought it was just another college activity, but my perspective changed completely after becoming a volunteer. NSS taught me that real service begins with small acts of kindness and responsibility. Through various social initiatives, awareness drives, and community activities, I learned the importance of teamwork, leadership, and empathy. Every event helped me grow as a better individual and strengthened my confidence. I realized that serving the nation is not only about grand gestures but also about making a positive impact in people's lives. The experiences and memories I gained through NSS have shaped my personality in countless ways. Joining NSS has been one of the most meaningful decisions of my college life, and I will always be grateful for this journey."</p>
               <button class="read-more-btn" data-id="7">Read More</button>
             </div>
@@ -94,14 +97,14 @@
           <!-- Testimonial 3 -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="assets/testimonials/Aryan.png" alt="Aryan Singh" style="object-fit: cover; object-position: center;">
-              <div class="card-overlay">
+              <img src="assets/web/Aryan-portrait.webp" alt="Aryan Singh" style="object-fit: cover; object-position: center;">
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Aryan Singh</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Mechanical Engineering</span>
                 <span class="volunteer-year">NSS Volunteer | Batch 2025-26</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Aryan Singh</h3>
               <p class="volunteer-thought">"I’m from the Mechanical Engineering Department and was an NSS Volunteer from Batch 2025-26. Working with NSS has truly helped me gain leadership, teamwork, public speaking, and volunteering skills. Additionally, it helped me understand people and their perspectives."</p>
               <button class="read-more-btn" data-id="2">Read More</button>
             </div>
@@ -110,14 +113,14 @@
           <!-- Testimonial 4 -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="https://placehold.co/150x150" alt="Volunteer 3">
-              <div class="card-overlay">
+              <span class="portrait-initials" aria-hidden="true">RG</span>
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Rohan Gupta</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Volunteer</span>
                 <span class="volunteer-year">Class of 2025</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Rohan Gupta</h3>
               <p class="volunteer-thought">"From beach cleaning to blood donation drives, each event pushed me to be a better version of myself for the society."</p>
               <button class="read-more-btn" data-id="3">Read More</button>
             </div>
@@ -126,14 +129,14 @@
           <!-- Testimonial 5 -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="https://placehold.co/150x150" alt="Volunteer 4">
-              <div class="card-overlay">
+              <span class="portrait-initials" aria-hidden="true">AS</span>
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Ananya Singhania</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Vice President</span>
                 <span class="volunteer-year">Class of 2024</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Ananya Singhania</h3>
               <p class="volunteer-thought">"NSS is where I found my purpose. The smiles on the faces of people we help are the biggest rewards I've ever received."</p>
               <button class="read-more-btn" data-id="4">Read More</button>
             </div>
@@ -142,14 +145,14 @@
           <!-- Testimonial 6 -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="https://placehold.co/150x150" alt="Volunteer 5">
-              <div class="card-overlay">
+              <span class="portrait-initials" aria-hidden="true">SM</span>
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Siddharth Mehta</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Volunteer</span>
                 <span class="volunteer-year">Class of 2026</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Siddharth Mehta</h3>
               <p class="volunteer-thought">"Being a new member, the warmth of the seniors and the impact of the programmes have been truly inspiring and motivating."</p>
               <button class="read-more-btn" data-id="5">Read More</button>
             </div>
@@ -158,14 +161,14 @@
           <!-- Testimonial 7 -->
           <div class="testimonial-card">
             <div class="card-image">
-              <img src="https://placehold.co/150x150" alt="Volunteer 6">
-              <div class="card-overlay">
+              <span class="portrait-initials" aria-hidden="true">KV</span>
+            </div>
+            <div class="card-info">
+              <h2 class="volunteer-name">Kritika Verma</h2>
+              <div class="volunteer-credit">
                 <span class="volunteer-role">Co-ordinator</span>
                 <span class="volunteer-year">Class of 2025</span>
               </div>
-            </div>
-            <div class="card-info">
-              <h3 class="volunteer-name">Kritika Verma</h3>
               <p class="volunteer-thought">"Organizing the Hackspark event was a challenge, but seeing its success made me value teamwork and perseverance above all."</p>
               <button class="read-more-btn" data-id="6">Read More</button>
             </div>
@@ -210,29 +213,27 @@
     </footer>
 
     <!-- Modal Popup Container -->
-    <div id="testimonial-modal" class="modal-overlay">
+    <dialog aria-labelledby="modal-name" id="testimonial-modal" class="modal-overlay">
        <div class="modal-content">
         <button class="close-modal" aria-label="Close modal">&times;</button>
         <div class="modal-scroll-area">
           <div class="modal-header">
-            <img src="" alt="" class="modal-avatar modal-animate-el stagger-1" id="modal-img">
+            <img alt="" class="modal-avatar" id="modal-img">
             <h2 id="modal-name" class="modal-animate-el stagger-2"></h2>
             <span id="modal-role-year" class="modal-animate-el stagger-3"></span>
           </div>
-          <div class="modal-divider modal-animate-el stagger-4"></div>
-          <div class="modal-body modal-animate-el stagger-5">
+          <div class="modal-divider"></div>
+          <div class="modal-body">
             <p id="modal-thought"></p>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
 
   </main>
 
   <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+  <script src="script.js"></script>
   <script src="testimonials.js"></script>
 
 </body>

@@ -19,7 +19,7 @@
 .event-card { min-width:0; overflow:hidden; border:1px solid #e5e9f0; border-radius:14px; background:#fff; box-shadow:0 5px 20px rgba(20,38,66,.07); transition:transform .22s ease,box-shadow .22s ease; }
 .event-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(20,38,66,.12); }
 .event-card-media { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#e9eef5; }
-.event-card-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.event-card-image { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
 .event-card-media.image-unavailable { background:linear-gradient(135deg,#edf2f8,#dfe7f1); }
 .event-card-media.image-unavailable::after { content:'NSS TSEC'; position:absolute; inset:0; display:grid; place-items:center; color:#7d8ba0; font:700 1.05rem 'Montserrat',sans-serif; letter-spacing:2px; }
 .event-card-date { position:absolute; left:12px; bottom:12px; max-width:calc(100% - 58px); padding:7px 10px; border-radius:6px; background:rgba(255,255,255,.95); color:#1c3558; font:600 .76rem 'Inter',sans-serif; box-shadow:0 2px 8px rgba(0,0,0,.08); }
@@ -28,25 +28,12 @@
 .event-card-category { display:inline-block; margin-bottom:9px; color:#0260e8; font:700 .7rem 'Inter',sans-serif; letter-spacing:.7px; text-transform:uppercase; }
 .event-card-title { margin:0; color:#1d2737; font:700 1.08rem/1.45 'Montserrat',sans-serif; overflow-wrap:anywhere; }
 .event-card-venue { margin:12px 0 0; color:#687386; font:400 .85rem/1.5 'Inter',sans-serif; }
-.lightbox-overlay { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(7,14,26,.88); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
-.lightbox-overlay.active { opacity:1; visibility:visible; }
-.lightbox-content { display:flex; align-items:center; justify-content:center; width:min(1100px,100%); height:min(82vh,800px); }
-.lightbox-content img { display:block; max-width:100%; max-height:100%; object-fit:contain; }
-.lightbox-close { position:absolute; top:18px; right:24px; border:0; background:transparent; color:#fff; cursor:pointer; font-size:2.5rem; line-height:1; }
 @media (max-width:1000px) { .events-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; } }
 @media (max-width:640px) { .timeline-hero { padding:36px 0 26px; } .filter-bar { align-items:stretch; } .filter-search-wrap { flex-basis:100%; } .filter-chips { flex-wrap:nowrap; overflow-x:auto; padding:2px 0 8px; } .filter-chip { flex:0 0 auto; } .events-grid-section { padding:22px 0 48px; } .events-grid { grid-template-columns:minmax(0,1fr); gap:18px; } .event-card-content { padding:16px; } }
 @media (prefers-reduced-motion:reduce) { .event-card,.filter-chip,.lightbox-overlay { transition:none; } .event-card:hover { transform:none; } }
 
-/* Explicit overrides for shared style.css event-card animation defaults.
-   Dynamically rendered cards must remain visible without the homepage GSAP trigger. */
-.events-grid-section { background: #fff; color: #172033; }
-.events-grid-section .events-grid { display: grid; }
-.events-grid-section .event-card {
-  opacity: 1 !important;
-  transform: none !important;
-  aspect-ratio: auto !important;
-  cursor: default;
-  color: #172033;
-}
-.events-grid-section .event-card:hover { transform: translateY(-4px) !important; }
-.events-grid-section .event-card-content { background: #fff; }
+.events-grid-section { background: white; color: #172033; }
+.filter-search-wrap:focus-within { outline: 2px solid #3279cf; }
+.filter-chip, .filter-clear-btn, .event-card-zoom { min-height: 44px; }
+.event-card-zoom { width: 44px; }
+.filter-chips { min-width: 0; max-width: 100%; }

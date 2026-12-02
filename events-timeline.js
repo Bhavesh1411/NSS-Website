@@ -4,26 +4,26 @@
 
   const NSS_EVENTS_2026_27 = [
   /* September 2026 */
-  { date: '27 Sep 2026', title: 'Beach Cleaning Gorai',                    tag: 'Environment',     venue: 'Gorai',                      photo: 'assets/Events/beach-cleaning.jpeg' },
-  { date: '25 Sep 2026', title: 'Helping Traffic Management in Visarjan',  tag: 'Social Service',  venue: 'Mumbai',                     photo: 'assets/Events/traffic management ganpati vishrajan.jpg' },
-  { date: '24 Sep 2026', title: 'Karuna',                                  tag: 'Celebration',     venue: 'TSEC',                       photo: 'assets/Events/Karuna 2026.jpg' },
-  { date: '18 Sep 2026', title: 'Ganpati Visarjan',                        tag: 'Cultural Event',  venue: 'Mumbai',                     photo: 'assets/Events/ganpati vishrajan.jpg' },
-  { date: '15 Sep 2026', title: 'Ganpati Visarjan',                        tag: 'Cultural Event',  venue: 'Mumbai',                     photo: 'assets/Events/ganpati vishrajan.jpg' },
+  { date: '27 Sep 2026', title: 'Beach Cleaning Gorai',                    tag: 'Environment',     venue: 'Gorai',                      photo: 'assets/Events/beach-cleaning.jpeg', preview: 'assets/web/beach-cleaning-card.webp' },
+  { date: '25 Sep 2026', title: 'Helping Traffic Management in Visarjan',  tag: 'Social Service',  venue: 'Mumbai',                     photo: 'assets/Events/traffic management ganpati vishrajan.jpg', preview: 'assets/web/traffic management ganpati vishrajan-card.webp' },
+  { date: '24 Sep 2026', title: 'Karuna',                                  tag: 'Celebration',     venue: 'TSEC',                       photo: 'assets/Events/Karuna 2026.jpg', preview: 'assets/web/Karuna 2026-card.webp' },
+  { date: '18 Sep 2026', title: 'Ganpati Visarjan',                        tag: 'Cultural Event',  venue: 'Mumbai',                     photo: 'assets/Events/ganpati vishrajan.jpg', preview: 'assets/web/ganpati vishrajan-card.webp' },
+  { date: '15 Sep 2026', title: 'Ganpati Visarjan',                        tag: 'Cultural Event',  venue: 'Mumbai',                     photo: 'assets/Events/ganpati vishrajan.jpg', preview: 'assets/web/ganpati vishrajan-card.webp' },
 
   /* August 2026 */
-  { date: '25 Aug 2026', title: 'SGNP Kanheri Caves Visit',                tag: 'Environment',     venue: 'Sanjay Gandhi National Park', photo: 'assets/Events/kanheri caves.jpg' },
-  { date: '15 Aug 2026', title: 'Independence Day',                        tag: 'Patriotic Event', venue: 'TSEC',                       photo: 'assets/Events/independence day.jpg' },
-  { date: '14 Aug 2026', title: 'Health Checkup Camp',                     tag: 'Health Drive',    venue: 'TSEC',                       photo: 'assets/Events/health-checkup.jpg' },
-  { date: '12 Aug 2026', title: 'Tree Plantation Drive',                   tag: 'Environment',     venue: 'Borivali West',              photo: 'assets/Events/tree plantation.jpg' },
-  { date: '08 Aug 2026', title: 'SGNP Awareness Program',                  tag: 'Awareness',       venue: 'Sanjay Gandhi National Park', photo: 'assets/Events/sgnp awareness.jpg' },
+  { date: '25 Aug 2026', title: 'SGNP Kanheri Caves Visit',                tag: 'Environment',     venue: 'Sanjay Gandhi National Park', photo: 'assets/Events/kanheri caves.jpg', preview: 'assets/web/kanheri caves-card.webp' },
+  { date: '15 Aug 2026', title: 'Independence Day',                        tag: 'Patriotic Event', venue: 'TSEC',                       photo: 'assets/Events/independence day.jpg', preview: 'assets/web/independence day-card.webp' },
+  { date: '14 Aug 2026', title: 'Health Checkup Camp',                     tag: 'Health Drive',    venue: 'TSEC',                       photo: 'assets/Events/health-checkup.jpg', preview: 'assets/web/health-checkup-card.webp' },
+  { date: '12 Aug 2026', title: 'Tree Plantation Drive',                   tag: 'Environment',     venue: 'Borivali West',              photo: 'assets/Events/tree plantation.jpg', preview: 'assets/web/tree plantation-card.webp' },
+  { date: '08 Aug 2026', title: 'SGNP Awareness Program',                  tag: 'Awareness',       venue: 'Sanjay Gandhi National Park', photo: 'assets/Events/sgnp awareness.jpg', preview: 'assets/web/sgnp awareness-card.webp' },
 
   /* July 2026 */
-  { date: '31 Jul 2026', title: 'NSS Orientation',                         tag: 'Orientation',     venue: 'TSEC',                       photo: 'assets/Events/nss-orientation.jpg' },
-  { date: '30 Jul 2026', title: 'Nasha Mukti Awareness',                   tag: 'Awareness',       venue: 'TSEC',                       photo: 'assets/Events/nasha-mukti.jpg' },
-  { date: '24 Jul 2026', title: 'Kargil Diwas Celebration',                tag: 'Patriotic Event', venue: 'TSEC',                       photo: 'assets/Events/Kargil Diwas.jpg' },
+  { date: '31 Jul 2026', title: 'NSS Orientation',                         tag: 'Orientation',     venue: 'TSEC',                       photo: 'assets/Events/nss-orientation.jpg', preview: 'assets/web/nss-orientation-card.webp' },
+  { date: '30 Jul 2026', title: 'Nasha Mukti Awareness',                   tag: 'Awareness',       venue: 'TSEC',                       photo: 'assets/Events/nasha-mukti.jpg', preview: 'assets/web/nasha-mukti-card.webp' },
+  { date: '24 Jul 2026', title: 'Kargil Diwas Celebration',                tag: 'Patriotic Event', venue: 'TSEC',                       photo: 'assets/Events/Kargil Diwas.jpg', preview: 'assets/web/Kargil Diwas-card.webp' },
 
   /* June 2026 */
-  { date: '21 Jun 2026', title: 'International Yoga Day',                  tag: 'Health Drive',    venue: 'TSEC',                       photo: 'assets/Events/international-yoga day.jpg' }
+  { date: '21 Jun 2026', title: 'International Yoga Day',                  tag: 'Health Drive',    venue: 'TSEC',                       photo: 'assets/Events/international-yoga day.jpg', preview: 'assets/web/international-yoga day-card.webp' }
 ];
   const grid = document.getElementById('events-grid');
   const searchInput = document.getElementById('event-search');
@@ -47,8 +47,8 @@
   function buildFilters() {
     if (!chipsContainer) return;
     const tags = [...new Set(sortedEvents.map(event => event.tag).filter(Boolean))].sort();
-    chipsContainer.innerHTML = '<button class="filter-chip is-active" data-tag="all" id="chip-all">All</button>' +
-      tags.map(tag => `<button class="filter-chip" data-tag="${escapeHTML(tag.toLowerCase())}">${escapeHTML(tag)}</button>`).join('');
+    chipsContainer.innerHTML = '<button class="filter-chip is-active" data-tag="all" id="chip-all" aria-pressed="true">All</button>' +
+      tags.map(tag => `<button class="filter-chip" aria-pressed="false" data-tag="${escapeHTML(tag.toLowerCase())}">${escapeHTML(tag)}</button>`).join('');
   }
 
   function renderEvents() {
@@ -62,8 +62,9 @@
 
     grid.innerHTML = filtered.map(event => {
       const image = event.photo ? escapeHTML(event.photo) : '';
+      const preview = escapeHTML(event.preview || event.photo);
       const imageMarkup = image
-        ? `<img class="event-card-image" src="${image}" alt="${escapeHTML(event.title)}" loading="lazy" onerror="this.closest('.event-card-media').classList.add('image-unavailable'); this.remove();">`
+        ? `<img class="event-card-image" src="${preview}" alt="${escapeHTML(event.title)}" loading="lazy" onerror="this.closest('.event-card-media').classList.add('image-unavailable'); this.remove();">`
         : '';
       return `<article class="event-card">
         <div class="event-card-media${image ? '' : ' image-unavailable'}">
@@ -73,7 +74,7 @@
         </div>
         <div class="event-card-content">
           <span class="event-card-category">${escapeHTML(event.tag || 'NSS Event')}</span>
-          <h3 class="event-card-title">${escapeHTML(event.title)}</h3>
+          <h2 class="event-card-title">${escapeHTML(event.title)}</h2>
           ${event.venue ? `<p class="event-card-venue">📍 ${escapeHTML(event.venue)}</p>` : ''}
         </div>
       </article>`;
@@ -87,15 +88,7 @@
     if (!lightbox || !lightboxImg || !src) return;
     lightboxImg.src = src;
     lightboxImg.alt = title || 'Event photo';
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-    if (lightboxImg) lightboxImg.src = '';
+    lightbox.showModal();
   }
 
   buildFilters();
@@ -120,7 +113,8 @@
     const button = event.target.closest('.event-card-zoom');
     if (button) openLightbox(button.dataset.img, button.dataset.title);
   });
-  lightboxClose?.addEventListener('click', closeLightbox);
-  lightbox?.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+  lightboxClose?.addEventListener('click', () => lightbox.close());
+  lightbox?.addEventListener('click', event => {
+    if (event.target === lightbox) lightbox.close();
+  });
 })();
