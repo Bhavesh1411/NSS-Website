@@ -61,6 +61,7 @@
     let current = 0;
     let requested = 0;
     let timer;
+    let loading = false;
     let visible = true;
     let paused = false;
     let playWhileFocused = false;
@@ -80,7 +81,14 @@
       const next = requested;
       const image = slides[next].querySelector('img');
       if (!image.src) image.src = image.dataset.src;
-      try { await image.decode(); } catch { return; }
+      loading = true;
+      try {
+        await image.decode();
+      } catch {
+        return;
+      } finally {
+        if (next === requested) loading = false;
+      }
       if (next !== requested) return;
       slides[current].classList.remove('active');
       dots[current].setAttribute('aria-pressed', 'false');
@@ -96,7 +104,9 @@
       toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
       if (visible && !paused && !motion.matches && !document.hidden &&
           (playWhileFocused || !section.matches(':hover, :focus-within'))) {
-        timer = setInterval(() => show(current + 1), 5000);
+        timer = setInterval(() => {
+          if (!loading) show(requested + 1);
+        }, 5000);
       }
     }
     toggle.onclick = () => {
@@ -116,6 +126,8 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(section);
     }
+    section.querySelector('.slider-controls').hidden = false;
+    pagination.parentElement.hidden = false;
     sync();
   }
 

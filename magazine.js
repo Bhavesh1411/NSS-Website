@@ -247,7 +247,7 @@
      OPEN / CLOSE VIEWER
      ═══════════════════════════ */
 
-  function openViewer() {
+  function openViewer(event) {
     if (!overlay) {
       overlay = buildViewer();
       attachEvents();
@@ -271,6 +271,7 @@
     document.getElementById('book-left').innerHTML = '';
     updateNav();
 
+    event.currentTarget.focus({ preventScroll: true });
     overlay.showModal();
   }
 
@@ -287,17 +288,6 @@
     document.getElementById('book-close').onclick = closeViewer;
     document.getElementById('book-prev').onclick = flipBackward;
     document.getElementById('book-next').onclick = flipForward;
-
-    // Click on any un-flipped page to flip forward
-    document.querySelectorAll('.book-page').forEach(page => {
-      page.onclick = (e) => {
-        e.stopPropagation();
-        const idx = parseInt(page.dataset.index);
-        if (idx === currentFlip && !page.classList.contains('flipped')) {
-          flipForward();
-        }
-      };
-    });
 
     // Click left page area to flip backward
     document.getElementById('book-left').onclick = flipBackward;
@@ -319,28 +309,40 @@
 
   function setupDrag() {
     document.querySelectorAll('.book-page').forEach(page => {
+      let pointerId;
       let startX;
+      let moved = false;
+      const isCurrentPage = () => Number(page.dataset.index) === currentFlip;
+      page.addEventListener('click', () => {
+        if (!moved && isCurrentPage()) flipForward();
+      });
       page.addEventListener('pointerdown', event => {
-        if (event.button !== 0 || Number(page.dataset.index) !== currentFlip) return;
+        if (event.button !== 0 || !event.isPrimary || !isCurrentPage()) return;
+        pointerId = event.pointerId;
         startX = event.clientX;
-        page.setPointerCapture(event.pointerId);
+        moved = false;
+        page.setPointerCapture(pointerId);
       });
       page.addEventListener('pointermove', event => {
-        if (startX === undefined) return;
-        const distance = Math.max(0, startX - event.clientX);
+        if (event.pointerId !== pointerId) return;
+        const distance = startX - event.clientX;
+        moved ||= Math.abs(distance) > 8;
+        if (!moved) return;
         page.classList.add('dragging');
-        page.style.transform = 'rotateY(-' + Math.min(180, distance / 2.5) + 'deg)';
+        page.style.transform = 'rotateY(' + -Math.min(180, Math.max(0, distance) / 2.5) + 'deg)';
       });
       function finishDrag(event) {
-        if (startX === undefined) return;
-        const forward = event.type === 'pointerup' && startX - event.clientX > 50;
-        startX = undefined;
+        if (event.pointerId !== pointerId) return;
+        const distance = startX - event.clientX;
+        moved ||= event.type !== 'pointerup' || Math.abs(distance) > 8;
+        pointerId = undefined;
         page.classList.remove('dragging');
         page.style.transform = '';
-        if (forward) flipForward();
+        if (event.type === 'pointerup' && distance > 50 && isCurrentPage()) flipForward();
       }
       page.addEventListener('pointerup', finishDrag);
       page.addEventListener('pointercancel', finishDrag);
+      page.addEventListener('lostpointercapture', finishDrag);
     });
   }
 

@@ -292,7 +292,7 @@
         <div style="${borderTop}">
           ${isMultiple ? `<span style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; display: block; margin-bottom: 4px;">Event ${idx + 1} of ${events.length}</span>` : ''}
           <div class="cal-detail-category">${icon} ${ev.tag}</div>
-          <h4 class="cal-detail-title">${ev.title}</h4>
+          <h3 class="cal-detail-title">${ev.title}</h3>
           <button class="cal-detail-btn zoom-btn" data-img="${ev.photo}">View Full Photo</button>
         </div>
       `;
@@ -318,7 +318,7 @@
     const zoomButtons = detailSide.querySelectorAll('.zoom-btn');
     zoomButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        openHomeLightbox(btn.dataset.img);
+        openHomeLightbox(btn);
       });
     });
   }
@@ -336,7 +336,7 @@
   }
 
   /* ─── 5. Lightbox for Home page ─── */
-  function openHomeLightbox(src) {
+  function openHomeLightbox(button) {
     let lightbox = document.getElementById('home-lightbox');
     if (!lightbox) {
       // Build lightbox dynamically if it doesn't exist
@@ -361,8 +361,9 @@
     }
 
     const img = document.getElementById('home-lightbox-img');
-    if (img) img.src = src;
+    if (img) img.src = button.dataset.img;
 
+    button.focus({ preventScroll: true });
     lightbox.showModal();
   }
 

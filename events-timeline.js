@@ -84,10 +84,12 @@
     if (clearButton) clearButton.hidden = !query;
   }
 
-  function openLightbox(src, title) {
-    if (!lightbox || !lightboxImg || !src) return;
-    lightboxImg.src = src;
+  function openLightbox(button) {
+    const { img, title } = button.dataset;
+    if (!lightbox || !lightboxImg || !img) return;
+    lightboxImg.src = img;
     lightboxImg.alt = title || 'Event photo';
+    button.focus({ preventScroll: true });
     lightbox.showModal();
   }
 
@@ -111,7 +113,7 @@
   });
   grid?.addEventListener('click', event => {
     const button = event.target.closest('.event-card-zoom');
-    if (button) openLightbox(button.dataset.img, button.dataset.title);
+    if (button) openLightbox(button);
   });
   lightboxClose?.addEventListener('click', () => lightbox.close());
   lightbox?.addEventListener('click', event => {

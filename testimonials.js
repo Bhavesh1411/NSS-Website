@@ -15,6 +15,7 @@
         card.querySelector('.volunteer-year').textContent
       ].join(' | ');
       modal.querySelector('#modal-thought').textContent = card.querySelector('.volunteer-thought').textContent;
+      button.focus({ preventScroll: true });
       modal.showModal();
       modal.querySelector('.modal-scroll-area').scrollTop = 0;
     };
